@@ -64,11 +64,7 @@ type StopsFilter = 'todos' | 'directo' | '1' | '2+';
             <input uiInput type="number" [(ngModel)]="searchForm.passengers" min="1" max="9" (ngModelChange)="onPassengersChange()" />
           </ui-field>
         </div>
-        <div class="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <p class="text-xs text-slate-500">
-            <span class="font-semibold text-success-700">✓</span>
-            Mostramos salidas hasta 3 días antes y después de tu fecha.
-          </p>
+        <div class="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-end">
           <button type="button" uiButton size="lg" (click)="search()" [disabled]="loading() || !!originDestinationError()">
             {{ loading() ? 'Buscando...' : 'Buscar vuelos →' }}
           </button>
@@ -154,7 +150,7 @@ type StopsFilter = 'todos' | 'directo' | '1' | '2+';
             @if (filteredFlights().length === 0) {
               <ui-card>
                 <ui-empty-state icon="✈️" title="Sin vuelos con esos filtros"
-                  message="No encontramos vuelos cerca de esa fecha. Prueba con otra fecha o quita filtros." />
+                  message="No encontramos vuelos para esa fecha. Prueba con otra fecha o quita filtros." />
               </ui-card>
             }
 
@@ -166,7 +162,6 @@ type StopsFilter = 'todos' | 'directo' | '1' | '2+';
                     <div class="min-w-0">
                       <div class="flex flex-wrap items-center gap-2">
                         <p class="font-bold text-primary-700">{{ flight.airline }} · {{ flight.flightNumber }}</p>
-                        <ui-badge [tone]="flight.daysFromRequested === 0 ? 'success' : 'warning'">{{ dayLabel(flight.daysFromRequested) }}</ui-badge>
                       </div>
                       <p class="mt-1 text-sm font-medium text-slate-700">
                         {{ flight.origin?.city }} → {{ flight.destination?.city }} ·
@@ -196,7 +191,7 @@ type StopsFilter = 'todos' | 'directo' | '1' | '2+';
       @if (searched() && allFlights().length === 0 && !loading()) {
         <ui-card>
           <ui-empty-state icon="✈️" title="No encontramos vuelos"
-            message="No hay salidas cerca de esa fecha. Prueba con otra fecha o quita filtros." />
+            message="No encontramos vuelos para esa fecha. Prueba con otra fecha o quita filtros." />
         </ui-card>
       }
 
@@ -368,15 +363,25 @@ export class SearchComponent implements OnInit {
   ngOnInit() {
     this.api.get<{ iataCode: string; city: string; country: string }[]>('destinations/origins').subscribe((data) => {
       this.origins.set(data);
+      // Pre-seleccionar Lima si no hay origen ya elegido
+      if (!this.searchForm.origin && data.some((o) => o.iataCode === 'LIM')) {
+        this.searchForm.origin = 'LIM';
+        // Recargar destinos filtrados para el origen preseleccionado
+        this.api.get<any[]>('destinations', { originIata: 'LIM' }).subscribe((dests) => {
+          this.destinations.set(dests);
+        });
+        return;
+      }
     });
 
     this.api.get<any[]>('destinations').subscribe((data) => {
-      // Excluir el destino que sea igual al origen seleccionado; aquí se cargan todos y se filtra en la vista.
-      this.destinations.set(data.filter((d) => d.city !== 'Lima'));
+      this.destinations.set(data);
       // Pre-seleccionar el destino si viene desde la página de detalle (US-006)
       const destId = this.route.snapshot.queryParamMap.get('destinationId');
       if (destId) {
         this.searchForm.destinationId = destId;
+        // Recargar orígenes filtrados para el destino preseleccionado
+        this.onRouteChange();
       }
     });
 
@@ -452,8 +457,57 @@ export class SearchComponent implements OnInit {
       });
   }
 
-  /** Recalcula el error de misma ruta cuando cambia origen o destino. */
+  /** Cuando cambia origen o destino: recarga destinos u orígenes filtrados y recalcula el error de misma ruta. */
   onRouteChange() {
+    // Cuando cambia el origen, recargar los destinos válidos para ese origen.
+    if (this.searchForm.origin) {
+      this.api
+        .get<any[]>('destinations', { originIata: this.searchForm.origin })
+        .subscribe((data) => {
+          this.destinations.set(data);
+          // Si el destino actual ya no está disponible desde el nuevo origen, limpiarlo.
+          if (
+            this.searchForm.destinationId &&
+            !data.some((d) => String(d.id) === String(this.searchForm.destinationId))
+          ) {
+            this.searchForm.destinationId = '';
+          }
+          this.checkSameRouteError();
+        });
+    } else {
+      // Sin origen seleccionado, mostrar todos los destinos.
+      this.api.get<any[]>('destinations').subscribe((data) => {
+        this.destinations.set(data);
+        this.checkSameRouteError();
+      });
+    }
+
+    // Cuando cambia el destino, recargar los orígenes válidos para ese destino.
+    if (this.searchForm.destinationId) {
+      this.api
+        .get<{ iataCode: string; city: string; country: string }[]>('destinations/origins', {
+          destinationId: this.searchForm.destinationId,
+        })
+        .subscribe((data) => {
+          this.origins.set(data);
+          // Si el origen actual ya no es válido para el nuevo destino, limpiarlo.
+          if (this.searchForm.origin && !data.some((o) => o.iataCode === this.searchForm.origin)) {
+            this.searchForm.origin = '';
+          }
+          this.checkSameRouteError();
+        });
+    } else {
+      this.api
+        .get<{ iataCode: string; city: string; country: string }[]>('destinations/origins')
+        .subscribe((data) => {
+          this.origins.set(data);
+          this.checkSameRouteError();
+        });
+    }
+  }
+
+  /** Verifica si origen y destino apuntan a la misma ciudad. */
+  private checkSameRouteError() {
     const selectedDest = this.destinations().find((d) => String(d.id) === String(this.searchForm.destinationId));
     const selectedOrigin = this.origins().find((o) => o.iataCode === this.searchForm.origin);
     if (this.searchForm.origin && this.searchForm.destinationId && selectedOrigin && selectedDest
@@ -529,19 +583,13 @@ export class SearchComponent implements OnInit {
     });
   }
 
-  /** Texto de cercanía a la fecha elegida: "Tu fecha", "1 día antes", "2 días después". */
-  dayLabel(days: number): string {
-    if (!days) return 'Tu fecha';
-    const n = Math.abs(days);
-    return `${n} ${n === 1 ? 'día' : 'días'} ${days < 0 ? 'antes' : 'después'}`;
-  }
-
   /** Selecciona un destino desde la cuadrícula y registra su tipo como señal. */
   selectDestination(dest: any) {
     this.searchForm.destinationId = dest.id;
     if (dest.type) {
       this.draftService.recordViewedDestinationType(dest.type);
     }
+    this.onRouteChange();
   }
 
   selectFlight(flight: any) {

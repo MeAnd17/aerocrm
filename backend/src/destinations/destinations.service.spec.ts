@@ -1,3 +1,4 @@
+
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service';
 import { DestinationsService } from './destinations.service';
@@ -18,31 +19,14 @@ describe('DestinationsService.searchFlights', () => {
     return { service, range };
   }
 
-  // Fecha lejana para que el "desde" no lo recorte el día de hoy.
+  // Fecha lejana para que el filtro no la recorte por el día de hoy.
   const requested = '2099-06-15';
   const requestedMs = Date.parse(`${requested}T00:00:00Z`);
 
-  it('sin flexDays busca 3 días antes y 3 después', async () => {
+  it('busca exactamente el día solicitado (desde 00:00:00 hasta antes de 00:00:00 del día siguiente)', async () => {
     const { service, range } = setup();
     await service.searchFlights('LIM', 1, requested, 1);
-    expect(range().gte.getTime()).toBe(requestedMs - 3 * DAY);
-    expect(range().lt.getTime()).toBe(requestedMs + 4 * DAY);
-  });
-
-  it('un flexDays inválido (NaN) también usa 3 días', async () => {
-    const { service, range } = setup();
-    await service.searchFlights('LIM', 1, requested, 1, Number.NaN);
-    expect(range().gte.getTime()).toBe(requestedMs - 3 * DAY);
-  });
-
-  it('flexDays 0 busca solo ese día y no pasa de 7', async () => {
-    const exact = setup();
-    await exact.service.searchFlights('LIM', 1, requested, 1, 0);
-    expect(exact.range().gte.getTime()).toBe(requestedMs);
-    expect(exact.range().lt.getTime()).toBe(requestedMs + DAY);
-
-    const wide = setup();
-    await wide.service.searchFlights('LIM', 1, requested, 1, 30);
-    expect(wide.range().lt.getTime()).toBe(requestedMs + 8 * DAY);
+    expect(range().gte.getTime()).toBe(requestedMs);
+    expect(range().lt.getTime()).toBe(requestedMs + DAY);
   });
 });

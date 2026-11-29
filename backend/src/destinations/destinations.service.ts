@@ -53,6 +53,7 @@ export interface CachedWeather {
 interface DestinationQuery {
   type?: string;
   search?: string;
+  originIata?: string;
 }
 
 // TTLs de caché en milisegundos
@@ -63,11 +64,18 @@ const TTL_WEATHER_MS  =  3 * 60 * 60 * 1000;       //  3 horas
 export class DestinationsService {
   constructor(private prisma: PrismaService, private config: ConfigService) {}
 
-  /** Devuelve las ciudades de origen únicas de los vuelos activos, ordenadas alfabéticamente. */
-  async findOrigins(): Promise<{ iataCode: string; city: string; country: string }[]> {
+  /** Devuelve las ciudades de origen únicas de los vuelos activos, ordenadas alfabéticamente.
+   * Si se pasa `destinationId`, filtra solo las ciudades con vuelos activos hacia ese destino.
+   */
+  async findOrigins(destinationId?: number): Promise<{ iataCode: string; city: string; country: string }[]> {
     const rows = await this.prisma.destination.findMany({
       where: {
-        departingFlights: { some: { isActive: true } },
+        departingFlights: {
+          some: {
+            isActive: true,
+            ...(destinationId ? { destinationId } : {}),
+          },
+        },
       },
       select: { iataCode: true, city: true, country: true },
       orderBy: { city: 'asc' },
@@ -76,7 +84,9 @@ export class DestinationsService {
   }
 
   async findAll(query: DestinationQuery) {
-    const { type, search } = query;
+    const { type, search, originIata } = query;
+    const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
     const where: Prisma.DestinationWhereInput = {
       isActive: true,
       ...(type ? { type: type as DestinationType } : {}),
@@ -86,6 +96,15 @@ export class DestinationsService {
           { country: { contains: search, mode: 'insensitive' } },
           { city: { contains: search, mode: 'insensitive' } },
         ],
+      } : {}),
+      ...(originIata ? {
+        arrivingFlights: {
+          some: {
+            isActive: true,
+            departureDate: { gte: today },
+            origin: { iataCode: originIata },
+          },
+        },
       } : {}),
     };
     const destinations = await this.prisma.destination.findMany({ where, orderBy: { name: 'asc' } });
@@ -152,10 +171,10 @@ export class DestinationsService {
   }
 
   /**
-   * Vuelos hacia un destino alrededor de la fecha pedida (±flexDays días), ordenados por cercanía a esa fecha
-   * y luego por precio. Nunca devuelve vuelos que ya salieron.
+   * Vuelos hacia un destino en la fecha exacta pedida, ordenados por precio.
+   * Nunca devuelve vuelos que ya salieron.
    */
-  async searchFlights(originIata: string, destinationId: number, departureDate: string, passengers: number, flexDays = 3) {
+  async searchFlights(originIata: string, destinationId: number, departureDate: string, passengers: number) {
     const destination = await this.prisma.destination.findUnique({ where: { id: destinationId } });
     if (!destination) throw new NotFoundException('Destino no encontrado');
 
@@ -164,12 +183,11 @@ export class DestinationsService {
     const origin = originIata ? await this.prisma.destination.findFirst({ where: { iataCode: originIata } }) : null;
 
     const DAY = 86_400_000;
-    const flexValue = Number(flexDays);
-    const flex = Number.isFinite(flexValue) ? Math.min(Math.max(Math.floor(flexValue), 0), 7) : 3;
     const requested = new Date(`${departureDate}T00:00:00Z`);
     if (Number.isNaN(requested.getTime())) throw new BadRequestException('La fecha de salida no es válida');
-    const from = new Date(Math.max(requested.getTime() - flex * DAY, Date.now()));
-    const to = new Date(requested.getTime() + (flex + 1) * DAY);
+    // Filtrar solo el día exacto: desde 00:00:00 UTC hasta antes de 00:00:00 UTC del día siguiente.
+    const from = requested;
+    const to = new Date(requested.getTime() + DAY);
 
     const flights = await this.prisma.flight.findMany({
       where: {
@@ -182,17 +200,16 @@ export class DestinationsService {
       include: { origin: true, destination: true },
     });
 
-    const daysFrom = (d: Date) => Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - requested.getTime()) / DAY);
     return flights
       .map((f) => ({
         ...f,
-        // Días de diferencia con la fecha pedida: 0 = ese mismo día, -2 = dos días antes, 1 = un día después.
-        daysFromRequested: daysFrom(f.departureDate),
+        daysFromRequested: 0,
         totalPrice: Number(f.pricePerPerson) * passengers,
       }))
-      .sort((a, b) => Math.abs(a.daysFromRequested) - Math.abs(b.daysFromRequested)
-        || a.departureDate.getTime() - b.departureDate.getTime()
-        || Number(a.pricePerPerson) - Number(b.pricePerPerson));
+      .sort((a, b) =>
+        a.departureDate.getTime() - b.departureDate.getTime()
+        || Number(a.pricePerPerson) - Number(b.pricePerPerson),
+      );
   }
 
   // ── Cache genérico ──────────────────────────────────────────────────────────
