@@ -13,7 +13,7 @@ interface NavLink {
 
 const VISITOR_LINKS: NavLink[] = [
   { label: 'Explorar', path: '/explore' },
-  { label: 'Contacto', path: '/contact' },
+  { label: 'Buscar vuelos', path: '/search' },
 ];
 
 const CLIENT_LINKS: NavLink[] = [
@@ -21,7 +21,6 @@ const CLIENT_LINKS: NavLink[] = [
   { label: 'Explorar', path: '/search' },
   { label: 'Mis viajes', path: '/my-trips' },
   { label: 'Mis puntos', path: '/loyalty' },
-  { label: 'Contacto', path: '/contact' },
   { label: 'Perfil', path: '/profile' },
 ];
 

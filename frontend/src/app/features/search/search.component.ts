@@ -23,18 +23,33 @@ type StopsFilter = 'todos' | 'directo' | '1' | '2+';
 
 /** Mapa de ciudad a imagen Unsplash. */
 const CITY_IMAGE_MAP: Record<string, string> = {
-  'cusco':         'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80',
-  'mancora':       'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
-  'arequipa':      'https://images.unsplash.com/photo-1534786891573-c2d685df0f77?w=600&q=80',
-  'buenos aires':  'https://images.unsplash.com/photo-1612294037637-ec328d0e075e?w=600&q=80',
-  'paris':         'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80',
-  'roma':          'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600&q=80',
-  'cancun':        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
-  'madrid':        'https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=600&q=80',
-  'tokio':         'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80',
-  'nueva york':    'https://images.unsplash.com/photo-1546436836-07a91091f160?w=600&q=80',
-  'miami':         'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',
-  'bogota':        'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=600&q=80',
+  // Perú
+  'cusco':              'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80',
+  'machu picchu':       'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80',
+  'lima':               'https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=600&q=80',
+  'arequipa':           'https://images.unsplash.com/photo-1534786891573-c2d685df0f77?w=600&q=80',
+  'mancora':            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
+  // Colombia
+  'cartagena de indias':'https://images.unsplash.com/photo-1583997052103-b4a1cb974ce5?w=600&q=80',
+  'bogota':             'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=600&q=80',
+  'medellin':           'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+  'barranquilla':       'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
+  // Internacional
+  'buenos aires':       'https://images.unsplash.com/photo-1612294037637-ec328d0e075e?w=600&q=80',
+  'santiago':           'https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=600&q=80',
+  'paris':              'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80',
+  'roma':               'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600&q=80',
+  'madrid':             'https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=600&q=80',
+  'lisboa':             'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=600&q=80',
+  'tokio':              'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80',
+  'nueva york':         'https://images.unsplash.com/photo-1546436836-07a91091f160?w=600&q=80',
+  'miami':              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',
+  'cancun':             'https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=600&q=80',
+  'oaxaca':             'https://images.unsplash.com/photo-1547637589-f54c34f5d7a4?w=600&q=80',
+  'rio de janeiro':     'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=600&q=80',
+  'sao paulo':          'https://images.unsplash.com/photo-1543059080-f9b1272213d5?w=600&q=80',
+  'ciudad de panama':   'https://images.unsplash.com/photo-1567b3741-4f4c5fd7a9a8?w=600&q=80',
+  'sevilla':            'https://images.unsplash.com/photo-1559561853-08451507cbe7?w=600&q=80',
 };
 
 /** Fallback por tipo de destino. */
@@ -42,7 +57,7 @@ const TYPE_IMAGE_MAP: Record<string, string> = {
   'AVENTURA': 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80',
   'CULTURA':  'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80',
   'PLAYA':    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
-  'CIUDAD':   'https://images.unsplash.com/photo-1534786891573-c2d685df0f77?w=600&q=80',
+  'CIUDAD':   'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600&q=80',
 };
 
 const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80';
@@ -56,9 +71,9 @@ const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1587595431973-160d0d94a
     <div class="-mx-4 lg:-mx-10 -mt-6 lg:-mt-10">
 
       <!-- ═══════════════════════════════════════════
-           HERO — fondo azul marino
+           HERO — fondo rojo primario
       ═══════════════════════════════════════════ -->
-      <section style="background:#1E3A5F; padding:54px 80px;">
+      <section style="background:#C0392B; padding:54px 80px;">
         <div class="flex flex-col lg:flex-row lg:items-center gap-10">
 
           <!-- Columna izquierda -->
@@ -238,7 +253,7 @@ const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1587595431973-160d0d94a
                         type="button"
                         (click)="armarViaje(rec.destination.id)"
                         [disabled]="armando() === rec.destination.id"
-                        style="width:100%; background:#1E3A5F; color:#FFFFFF; border:none; border-radius:8px; padding:12px; font-size:14px; font-weight:600; cursor:pointer;"
+                        style="width:100%; background:#C0392B; color:#FFFFFF; border:none; border-radius:8px; padding:12px; font-size:14px; font-weight:600; cursor:pointer;"
                         [style.opacity]="armando() === rec.destination.id ? '0.6' : '1'"
                       >
                         {{ armando() === rec.destination.id ? 'Preparando...' : 'Armar mi viaje' }}
@@ -252,7 +267,7 @@ const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1587595431973-160d0d94a
 
           <!-- Grilla de destinos populares (primeros 3) -->
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            @for (dest of destinations().slice(0, 3); track dest.id) {
+            @for (dest of sortedDestinations().slice(0, 3); track dest.id) {
               <article style="background:#FFFFFF; border-radius:12px; box-shadow:0px 4px 16px rgba(26,51,77,0.06); overflow:hidden;">
                 <img
                   [src]="getDestinationImage(dest)"
@@ -278,7 +293,7 @@ const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1587595431973-160d0d94a
                   <button
                     type="button"
                     (click)="selectDestination(dest)"
-                    style="width:100%; background:#1E3A5F; color:#FFFFFF; border:none; border-radius:8px; padding:12px; font-size:14px; font-weight:600; cursor:pointer;"
+                    style="width:100%; background:#C0392B; color:#FFFFFF; border:none; border-radius:8px; padding:12px; font-size:14px; font-weight:600; cursor:pointer;"
                   >
                     Armar mi viaje
                   </button>
@@ -557,6 +572,15 @@ export class SearchComponent implements OnInit {
     // 'cercania': ya viene ordenado por el backend; mantener ese orden
 
     return list;
+  });
+
+  /** Destinos ordenados: primero Perú, luego el resto. */
+  readonly sortedDestinations = computed(() => {
+    const all = this.destinations();
+    return [
+      ...all.filter((d: any) => d.country === 'Peru' || d.country === 'Perú'),
+      ...all.filter((d: any) => d.country !== 'Peru' && d.country !== 'Perú'),
+    ];
   });
 
   constructor(
