@@ -24,8 +24,7 @@ interface FooterLink {
             <div class="flex items-center gap-2.5">
               <app-brand-mark [onDark]="true" />
               <span class="leading-none">
-                <span class="block text-[17px] font-extrabold tracking-tight text-white">AeroCRM</span>
-                <span class="block mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-accent-300">Expertia Travel</span>
+                <span class="block text-[17px] font-extrabold tracking-tight text-white">Expertia Travel</span>
               </span>
             </div>
             <p class="mt-4 text-sm leading-relaxed">
@@ -53,7 +52,7 @@ interface FooterLink {
           </nav>
         </div>
         <div class="border-t border-white/10">
-          <p class="mx-auto max-w-7xl px-4 py-5 text-xs lg:px-10">© {{ year }} Expertia Travel S.A.C. · AeroCRM</p>
+          <p class="mx-auto max-w-7xl px-4 py-5 text-xs lg:px-10">© {{ year }} Expertia Travel S.A.C.</p>
         </div>
       </footer>
     }

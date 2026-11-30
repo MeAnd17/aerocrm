@@ -44,8 +44,17 @@ export class DestinationsController {
   @ApiOperation({ summary: 'Lista destinos activos (no requiere sesión)' })
   @ApiQuery({ name: 'type', required: false, enum: ['PLAYA', 'CIUDAD', 'AVENTURA', 'CULTURA'] })
   @ApiQuery({ name: 'search', required: false, description: 'Texto a buscar en nombre, ciudad o país' })
-  findAll(@Query() query: { type?: string; search?: string }) {
+  @ApiQuery({ name: 'originIata', required: false, description: 'Código IATA de origen; si se pasa, devuelve solo destinos con vuelos activos y futuros desde ese origen' })
+  findAll(@Query() query: { type?: string; search?: string; originIata?: string }) {
     return this.destinationsService.findAll(query);
+  }
+
+  @Get('origins')
+  @ApiOperation({ summary: 'Lista ciudades de origen únicas con vuelos activos (no requiere sesión). Si se indica destinationId, filtra las ciudades con vuelos activos hacia ese destino.' })
+  @ApiQuery({ name: 'destinationId', required: false, type: Number, description: 'ID del destino para filtrar orígenes disponibles' })
+  findOrigins(@Query('destinationId') destinationId?: string) {
+    const id = destinationId ? parseInt(destinationId, 10) : undefined;
+    return this.destinationsService.findOrigins(Number.isFinite(id) ? id : undefined);
   }
 
   @Get(':id')
@@ -69,20 +78,18 @@ export class DestinationsController {
   }
 
   @Get(':id/flights')
-  @ApiOperation({ summary: 'Vuelos hacia el destino alrededor de una fecha', description: 'Devuelve los vuelos entre flexDays días antes y después de departureDate, ordenados por cercanía a esa fecha. Cada vuelo trae daysFromRequested.' })
+  @ApiOperation({ summary: 'Vuelos hacia el destino en la fecha exacta indicada', description: 'Devuelve los vuelos cuya fecha de salida coincide exactamente con departureDate (00:00:00 a 23:59:59 UTC), ordenados por hora de salida y luego por precio.' })
   @ApiQuery({ name: 'origin', required: false, example: 'LIM', description: 'IATA de origen' })
   @ApiQuery({ name: 'departureDate', required: false, example: '2026-12-20' })
   @ApiQuery({ name: 'passengers', required: false, type: Number, example: 2 })
-  @ApiQuery({ name: 'flexDays', required: false, type: Number, example: 3, description: 'Días de flexibilidad antes y después de la fecha (0 a 7). Por defecto 3' })
   searchFlights(
     @Param('id', ParseIntPipe) id: number,
     @Query('origin') origin: string,
     @Query('departureDate') departureDate: string,
     // Con transform activo, un número ausente llega como NaN y `??` no lo reemplaza: DefaultValuePipe sí.
     @Query('passengers', new DefaultValuePipe(1), ParseIntPipe) passengers: number,
-    @Query('flexDays', new DefaultValuePipe(3), ParseIntPipe) flexDays: number,
   ) {
-    return this.destinationsService.searchFlights(origin, id, departureDate, passengers, flexDays);
+    return this.destinationsService.searchFlights(origin, id, departureDate, passengers);
   }
 
   // ── Endpoints de administración (US-027) ────────────────────────────────────

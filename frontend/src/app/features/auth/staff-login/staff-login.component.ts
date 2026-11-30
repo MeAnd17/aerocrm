@@ -20,7 +20,7 @@ import { AuthService } from '../../../core/services/auth.service';
             <div style="width:40px;height:40px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);border-radius:10px;display:flex;align-items:center;justify-content:center">
               <svg xmlns="http://www.w3.org/2000/svg" style="width:22px;height:22px;color:#c9a84c" viewBox="0 0 256 256" fill="currentColor"><path d="M235.58,128.84l-36-20.84V72a8,8,0,0,0-8-8H160V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8V64H64a8,8,0,0,0-8,8v35.87l-36,20.84A8,8,0,0,0,16,136v16a8,8,0,0,0,9.42,7.86L56,153.4V184a8,8,0,0,0,8,8H80v16a8,8,0,0,0,16,0V192h64v16a8,8,0,0,0,16,0V192h16a8,8,0,0,0,8-8V153.4l30.58,6.46A8,8,0,0,0,240,152V136A8,8,0,0,0,235.58,128.84Z"/></svg>
             </div>
-            <span style="font-size:1.1rem;font-weight:700;color:white"><span style="color:#c9a84c">Aero</span>CRM</span>
+            <span style="font-size:1.1rem;font-weight:700;color:white">Expertia Travel</span>
           </a>
           <div>
             <div style="width:40px;height:2px;background:#c9a84c;margin-bottom:1.5rem"></div>
@@ -40,7 +40,7 @@ import { AuthService } from '../../../core/services/auth.service';
               <div style="width:36px;height:36px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:9px;display:flex;align-items:center;justify-content:center">
                 <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;color:#c9a84c" viewBox="0 0 256 256" fill="currentColor"><path d="M235.58,128.84l-36-20.84V72a8,8,0,0,0-8-8H160V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8V64H64a8,8,0,0,0-8,8v35.87l-36,20.84A8,8,0,0,0,16,136v16a8,8,0,0,0,9.42,7.86L56,153.4V184a8,8,0,0,0,8,8H80v16a8,8,0,0,0,16,0V192h64v16a8,8,0,0,0,16,0V192h16a8,8,0,0,0,8-8V153.4l30.58,6.46A8,8,0,0,0,240,152V136A8,8,0,0,0,235.58,128.84Z"/></svg>
               </div>
-              <span style="font-weight:700;color:white"><span style="color:#c9a84c">Aero</span>CRM</span>
+              <span style="font-weight:700;color:white">Expertia Travel</span>
             </a>
           </div>
 
@@ -65,7 +65,7 @@ import { AuthService } from '../../../core/services/auth.service';
               <div style="position:relative">
                 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#2452a0" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>
                 <input type="email" name="email" [(ngModel)]="email" required
-                       placeholder="operador@aerocrm.com" class="aero-input" style="padding-left:2.5rem" />
+                       placeholder="operador@expertiatravel.com" class="aero-input" style="padding-left:2.5rem" />
               </div>
             </div>
             <div class="form-group">

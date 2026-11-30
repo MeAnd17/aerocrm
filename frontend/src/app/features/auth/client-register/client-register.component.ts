@@ -23,14 +23,14 @@ import { AuthService } from '../../../core/services/auth.service';
             <div style="width:36px;height:36px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:9px;display:flex;align-items:center;justify-content:center">
               <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;color:#c9a84c" viewBox="0 0 256 256" fill="currentColor"><path d="M235.58,128.84l-36-20.84V72a8,8,0,0,0-8-8H160V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8V64H64a8,8,0,0,0-8,8v35.87l-36,20.84A8,8,0,0,0,16,136v16a8,8,0,0,0,9.42,7.86L56,153.4V184a8,8,0,0,0,8,8H80v16a8,8,0,0,0,16,0V192h64v16a8,8,0,0,0,16,0V192h16a8,8,0,0,0,8-8V153.4l30.58,6.46A8,8,0,0,0,240,152V136A8,8,0,0,0,235.58,128.84Z"/></svg>
             </div>
-            <span style="font-weight:700;color:white"><span style="color:#c9a84c">Aero</span>CRM</span>
+            <span style="font-weight:700;color:white">Expertia Travel</span>
           </a>
           <div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:999px;padding:.25rem .875rem;margin-bottom:1rem">
             <div style="width:6px;height:6px;border-radius:50%;background:#c9a84c"></div>
             <span style="font-size:.7rem;color:#c9a84c;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Portal del Pasajero</span>
           </div>
           <h1 style="font-size:1.75rem;font-weight:700;color:white;letter-spacing:-.02em">Crear tu cuenta</h1>
-          <p style="color:#5580d0;margin-top:.375rem;font-size:.875rem">Únete a AeroCRM y gestiona todos tus viajes en un solo lugar</p>
+          <p style="color:#5580d0;margin-top:.375rem;font-size:.875rem">Únete a Expertia Travel y gestiona todos tus viajes en un solo lugar</p>
         </div>
 
         <div class="aero-card p-8">
