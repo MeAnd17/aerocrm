@@ -21,236 +21,444 @@ import {
 /** Opciones de filtro de escala. */
 type StopsFilter = 'todos' | 'directo' | '1' | '2+';
 
+/** Mapa de ciudad a imagen Unsplash. */
+const CITY_IMAGE_MAP: Record<string, string> = {
+  'cusco':         'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80',
+  'mancora':       'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
+  'arequipa':      'https://images.unsplash.com/photo-1534786891573-c2d685df0f77?w=600&q=80',
+  'buenos aires':  'https://images.unsplash.com/photo-1612294037637-ec328d0e075e?w=600&q=80',
+  'paris':         'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80',
+  'roma':          'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600&q=80',
+  'cancun':        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
+  'madrid':        'https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=600&q=80',
+  'tokio':         'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80',
+  'nueva york':    'https://images.unsplash.com/photo-1546436836-07a91091f160?w=600&q=80',
+  'miami':         'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',
+  'bogota':        'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=600&q=80',
+};
+
+/** Fallback por tipo de destino. */
+const TYPE_IMAGE_MAP: Record<string, string> = {
+  'AVENTURA': 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80',
+  'CULTURA':  'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80',
+  'PLAYA':    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
+  'CIUDAD':   'https://images.unsplash.com/photo-1534786891573-c2d685df0f77?w=600&q=80',
+};
+
+const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80';
+
 @Component({
   selector: 'app-search',
   standalone: true,
   imports: [CommonModule, FormsModule, LabelPipe, DurationPipe, BadgeComponent, ButtonComponent, CardComponent, EmptyStateComponent, FormFieldComponent, InputDirective],
   template: `
-    <div class="space-y-8 lg:space-y-10">
-      <!-- Portada -->
-      <section>
-        <ui-badge tone="accent">✈️ Vuelo + hotel + actividades en un solo flujo</ui-badge>
-        <h1 class="mt-4 max-w-3xl text-[36px] leading-[44px] sm:text-[56px] sm:leading-[64px] font-extrabold tracking-tight text-primary-700">
-          Arma tu viaje a tu propio ritmo
-        </h1>
-        <p class="mt-3 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-500">
-          Busca vuelos, combina hospedaje y actividades, y ingresa tus datos recién al momento de reservar.
-        </p>
-      </section>
+    <!-- Contenedor que rompe el padding del shell para secciones full-bleed -->
+    <div class="-mx-4 lg:-mx-10 -mt-6 lg:-mt-10">
 
-      <!-- Formulario de búsqueda -->
-      <section class="rounded-2xl border border-slate-900/[0.06] bg-white p-4 shadow-raised sm:p-6" aria-label="Buscar vuelos">
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <ui-field label="Origen" [error]="originDestinationError()">
-            <select uiInput [(ngModel)]="searchForm.origin" (ngModelChange)="onRouteChange()">
-              <option value="">Selecciona un origen</option>
-              @for (orig of origins(); track orig.iataCode) {
-                <option [value]="orig.iataCode">{{ orig.city }} ({{ orig.iataCode }})</option>
-              }
-            </select>
-          </ui-field>
-          <ui-field label="Destino" [error]="originDestinationError()">
-            <select uiInput [(ngModel)]="searchForm.destinationId" (ngModelChange)="onRouteChange()">
-              <option value="">Selecciona un destino</option>
-              @for (dest of destinations(); track dest.id) {
-                <option [value]="dest.id">{{ dest.city }}, {{ dest.country }}</option>
-              }
-            </select>
-          </ui-field>
-          <ui-field label="Fecha de salida" [error]="dateError()">
-            <input uiInput type="date" [(ngModel)]="searchForm.departureDate" [min]="today" (ngModelChange)="onDateChange()" />
-          </ui-field>
-          <ui-field label="Pasajeros" [error]="passengersError()">
-            <input uiInput type="number" [(ngModel)]="searchForm.passengers" min="1" max="9" (ngModelChange)="onPassengersChange()" />
-          </ui-field>
-        </div>
-        <div class="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-end">
-          <button type="button" uiButton size="lg" (click)="search()" [disabled]="loading() || !!originDestinationError()">
-            {{ loading() ? 'Buscando...' : 'Buscar vuelos →' }}
-          </button>
+      <!-- ═══════════════════════════════════════════
+           HERO — fondo azul marino
+      ═══════════════════════════════════════════ -->
+      <section style="background:#1E3A5F; padding:54px 80px;">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-10">
+
+          <!-- Columna izquierda -->
+          <div class="flex-1 min-w-0">
+            <p style="color:#E7B9A9; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;">
+              TU PRÓXIMA HISTORIA EMPIEZA AQUÍ
+            </p>
+            <h1 style="color:#FFFFFF; font-size:60px; font-weight:700; line-height:1.08; margin-bottom:20px;">
+              Arma tu viaje a tu propio ritmo
+            </h1>
+            <p style="color:#D1DCE9; font-size:18px; line-height:1.6; margin-bottom:12px;">
+              Tú eliges el destino. Nosotros conectamos cada detalle.
+              Vuelos, hoteles y experiencias, en un solo lugar.
+            </p>
+            <p style="color:#D1DCE9; font-size:12px;">
+              Hecho en Perú, para quienes quieren ir más allá.
+            </p>
+          </div>
+
+          <!-- Columna derecha: imagen -->
+          <div class="lg:w-[42%] shrink-0">
+            <img
+              src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&q=80"
+              alt="Machu Picchu, Cusco, Perú"
+              style="width:100%; height:330px; object-fit:cover; border-radius:10px; display:block;"
+            />
+            <p style="color:#FFFFFF; font-size:10px; margin-top:8px; letter-spacing:0.05em;">
+              CUSCO, PERÚ / 13.1631°S, 72.5450°O
+            </p>
+          </div>
         </div>
       </section>
 
-      <!-- Filtros y resultados -->
-      @if (allFlights().length > 0) {
-        <div class="flex flex-col gap-5 lg:flex-row">
+      <!-- ═══════════════════════════════════════════
+           BUSCADOR DE VUELOS — fondo blanco
+      ═══════════════════════════════════════════ -->
+      <section style="background:#FFFFFF; padding:28px 80px;" aria-label="Buscar vuelos">
+        <h2 style="color:#1E3A5F; font-size:24px; font-weight:600; margin-bottom:20px;">
+          ¿A dónde te lleva tu próxima aventura?
+        </h2>
 
-          <!-- Panel de filtros -->
-          <aside class="w-full shrink-0 space-y-5 self-start rounded-2xl border border-slate-900/[0.06] bg-white p-5 shadow-card lg:sticky lg:top-24 lg:w-72">
-            <h3 class="text-lg font-bold text-primary-700">Filtros</h3>
+        <!-- Campos en fila -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
 
-            <!-- Ordenar por -->
-            <ui-field label="Ordenar por">
-              <select uiInput [(ngModel)]="filters.sortBy">
-                <option value="cercania">Cercanía a la fecha</option>
-                <option value="precio">Precio</option>
-                <option value="duracion">Duración</option>
+          <!-- Origen -->
+          <div>
+            <label style="display:block; font-size:11px; color:#64748B; margin-bottom:6px; font-weight:500;">Origen</label>
+            <div style="position:relative;">
+              <select
+                [(ngModel)]="searchForm.origin"
+                (ngModelChange)="onRouteChange()"
+                style="width:100%; background:#F5F7FA; border:1px solid #E2E8F0; border-radius:8px; padding:12px; font-size:14px; color:#182B43; appearance:none; cursor:pointer; outline:none;"
+              >
+                <option value="">Selecciona un origen</option>
+                @for (orig of origins(); track orig.iataCode) {
+                  <option [value]="orig.iataCode">{{ orig.city }} ({{ orig.iataCode }})</option>
+                }
               </select>
-            </ui-field>
-
-            <!-- Precio por persona -->
-            <div>
-              <p class="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Precio por persona</p>
-              <div class="flex gap-2">
-                <input uiInput type="number" [(ngModel)]="filters.minPrice" placeholder="Mín" min="0" aria-label="Precio mínimo" />
-                <input uiInput type="number" [(ngModel)]="filters.maxPrice" placeholder="Máx" min="0" aria-label="Precio máximo" />
-              </div>
+              <span style="position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none; color:#64748B;">▾</span>
             </div>
+            @if (originDestinationError()) {
+              <p style="font-size:11px; color:#C0392B; margin-top:4px;">{{ originDestinationError() }}</p>
+            }
+          </div>
 
-            <!-- Duración máxima -->
-            <div>
-              <label for="duracion-max" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Duración máxima: <span class="normal-case text-primary-700">{{ filters.maxDuration ? (filters.maxDuration | duracion) : 'Cualquiera' }}</span>
-              </label>
-              <input id="duracion-max" type="range" [(ngModel)]="filters.maxDuration"
-                min="0" [max]="maxDurationAvailable()" step="30"
-                class="w-full accent-accent-600" />
+          <!-- Destino -->
+          <div>
+            <label style="display:block; font-size:11px; color:#64748B; margin-bottom:6px; font-weight:500;">Destino</label>
+            <div style="position:relative;">
+              <select
+                [(ngModel)]="searchForm.destinationId"
+                (ngModelChange)="onRouteChange()"
+                style="width:100%; background:#F5F7FA; border:1px solid #E2E8F0; border-radius:8px; padding:12px; font-size:14px; color:#182B43; appearance:none; cursor:pointer; outline:none;"
+              >
+                <option value="">Selecciona un destino</option>
+                @for (dest of destinations(); track dest.id) {
+                  <option [value]="dest.id">{{ dest.city }}, {{ dest.country }}</option>
+                }
+              </select>
+              <span style="position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none; color:#64748B;">▾</span>
             </div>
+            @if (originDestinationError()) {
+              <p style="font-size:11px; color:#C0392B; margin-top:4px;">{{ originDestinationError() }}</p>
+            }
+          </div>
 
-            <!-- Escalas -->
-            <fieldset>
-              <legend class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Escalas</legend>
-              <div class="flex flex-wrap gap-2">
-                @for (opt of stopsOptions; track opt.value) {
-                  <label class="cursor-pointer">
-                    <input type="radio" name="stops" [value]="opt.value" [(ngModel)]="filters.stops" class="peer sr-only" />
-                    <span class="inline-block rounded-full border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 transition peer-checked:border-primary-700 peer-checked:bg-primary-700 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-primary-500/20">{{ opt.label }}</span>
-                  </label>
+          <!-- Fecha de salida -->
+          <div>
+            <label style="display:block; font-size:11px; color:#64748B; margin-bottom:6px; font-weight:500;">Fecha de salida</label>
+            <input
+              type="date"
+              [(ngModel)]="searchForm.departureDate"
+              [min]="today"
+              (ngModelChange)="onDateChange()"
+              style="width:100%; background:#F5F7FA; border:1px solid #E2E8F0; border-radius:8px; padding:12px; font-size:14px; color:#182B43; outline:none; box-sizing:border-box;"
+            />
+            @if (dateError()) {
+              <p style="font-size:11px; color:#C0392B; margin-top:4px;">{{ dateError() }}</p>
+            }
+          </div>
+
+          <!-- Pasajeros -->
+          <div>
+            <label style="display:block; font-size:11px; color:#64748B; margin-bottom:6px; font-weight:500;">Pasajeros</label>
+            <input
+              type="number"
+              [(ngModel)]="searchForm.passengers"
+              min="1"
+              max="9"
+              (ngModelChange)="onPassengersChange()"
+              style="width:100%; background:#F5F7FA; border:1px solid #E2E8F0; border-radius:8px; padding:12px; font-size:14px; color:#182B43; outline:none; box-sizing:border-box;"
+            />
+            @if (passengersError()) {
+              <p style="font-size:11px; color:#C0392B; margin-top:4px;">{{ passengersError() }}</p>
+            }
+          </div>
+
+          <!-- Botón buscar -->
+          <div class="flex items-end">
+            <button
+              type="button"
+              (click)="search()"
+              [disabled]="loading() || !!originDestinationError()"
+              style="width:100%; background:#C0392B; color:#FFFFFF; border:none; border-radius:8px; padding:14px 20px; font-size:14px; font-weight:600; cursor:pointer; transition:background 0.2s;"
+              [style.opacity]="(loading() || !!originDestinationError()) ? '0.6' : '1'"
+            >
+              {{ loading() ? 'Buscando...' : 'Buscar vuelos' }}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+           DESTINOS POPULARES — fondo #F5F7FA
+           (solo antes de buscar)
+      ═══════════════════════════════════════════ -->
+      @if (!searched()) {
+        <section style="background:#F5F7FA; padding:52px 80px;">
+          <p style="color:#C0392B; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px;">
+            01 / INSPÍRATE
+          </p>
+          <h2 style="color:#1E3A5F; font-size:34px; font-weight:700; margin-bottom:10px;">
+            Muy cerca de tu próximo gran recuerdo
+          </h2>
+          <p style="color:#64748B; font-size:15px; margin-bottom:36px;">
+            Destinos populares para descubrir el Perú a tu manera.
+          </p>
+
+          <!-- Recomendaciones si existen -->
+          @if (recommendations().length > 0) {
+            <div style="margin-bottom:40px;">
+              <p style="color:#C0392B; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px;">
+                RECOMENDADOS PARA TI
+              </p>
+              <h3 style="color:#1E3A5F; font-size:22px; font-weight:700; margin-bottom:20px;">
+                Porque buscaste {{ busquedaTipos() }}
+              </h3>
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                @for (rec of recommendations(); track rec.destination.id) {
+                  <article style="background:#FFFFFF; border-radius:12px; box-shadow:0px 4px 16px rgba(26,51,77,0.06); overflow:hidden;">
+                    <img
+                      [src]="getDestinationImage(rec.destination)"
+                      [alt]="rec.destination.city"
+                      style="width:100%; height:212px; object-fit:cover; display:block;"
+                    />
+                    <div style="padding:20px;">
+                      <p style="color:#64748B; font-size:12px; margin-bottom:6px;">
+                        {{ rec.destination.country }} · {{ rec.destination.type | label }}
+                      </p>
+                      <p style="color:#1E3A5F; font-size:24px; font-weight:700; margin-bottom:6px;">
+                        {{ rec.destination.city }}
+                      </p>
+                      <p style="color:#182B43; font-size:13px; font-style:italic; margin-bottom:16px;">
+                        {{ rec.reason }}
+                      </p>
+                      <button
+                        type="button"
+                        (click)="armarViaje(rec.destination.id)"
+                        [disabled]="armando() === rec.destination.id"
+                        style="width:100%; background:#1E3A5F; color:#FFFFFF; border:none; border-radius:8px; padding:12px; font-size:14px; font-weight:600; cursor:pointer;"
+                        [style.opacity]="armando() === rec.destination.id ? '0.6' : '1'"
+                      >
+                        {{ armando() === rec.destination.id ? 'Preparando...' : 'Armar mi viaje' }}
+                      </button>
+                    </div>
+                  </article>
                 }
               </div>
-            </fieldset>
-
-            <!-- Aerolínea -->
-            @if (airlines().length > 1) {
-              <fieldset>
-                <legend class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Aerolínea</legend>
-                <div class="space-y-2">
-                  @for (airline of airlines(); track airline) {
-                    <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
-                      <input type="checkbox" [checked]="filters.airlines.includes(airline)"
-                        (change)="toggleAirline(airline)"
-                        class="h-4 w-4 rounded accent-accent-600" />
-                      {{ airline }}
-                    </label>
-                  }
-                </div>
-              </fieldset>
-            }
-
-            <button type="button" uiButton variant="ghost" size="sm" (click)="resetFilters()">Limpiar filtros</button>
-          </aside>
-
-          <!-- Lista de resultados -->
-          <div class="flex-1 space-y-4">
-            <div>
-              <ui-badge tone="brand" [caps]="true">Paso 1 · Vuelos disponibles</ui-badge>
-              <h2 class="mt-2 text-2xl font-bold tracking-tight text-primary-700">{{ filteredFlights().length }} vuelo{{ filteredFlights().length !== 1 ? 's' : '' }} disponible{{ filteredFlights().length !== 1 ? 's' : '' }}</h2>
             </div>
+          }
 
-            @if (filteredFlights().length === 0) {
-              <ui-card>
-                <ui-empty-state icon="✈️" title="Sin vuelos con esos filtros"
-                  message="No encontramos vuelos para esa fecha. Prueba con otra fecha o quita filtros." />
-              </ui-card>
-            }
-
-            @for (flight of filteredFlights(); track flight.id) {
-              <article class="rounded-2xl border border-slate-900/[0.06] bg-white p-5 shadow-card transition hover:border-accent-500 hover:shadow-raised">
-                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div class="flex min-w-0 flex-1 gap-4">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-xl" aria-hidden="true">✈️</span>
-                    <div class="min-w-0">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <p class="font-bold text-primary-700">{{ flight.airline }} · {{ flight.flightNumber }}</p>
-                      </div>
-                      <p class="mt-1 text-sm font-medium text-slate-700">
-                        {{ flight.origin?.city }} → {{ flight.destination?.city }} ·
-                        {{ flight.stops === 0 ? 'Directo' : flight.stops === 1 ? '1 escala' : flight.stops + ' escalas' }}
-                      </p>
-                      <p class="mt-1 text-xs text-slate-500 tabular-nums">
-                        Salida {{ flight.departureDate | date:'dd MMM yyyy, HH:mm':'UTC':'es-PE' }}
-                        · Llegada {{ flight.arrivalDate | date:'dd MMM yyyy, HH:mm':'UTC':'es-PE' }}
-                        · {{ flight.durationMinutes | duracion }}
-                      </p>
-                    </div>
-                  </div>
-                  <div class="flex items-center justify-between gap-4 border-t border-slate-100 pt-4 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
-                    <div class="sm:text-right">
-                      <p class="text-2xl font-extrabold tracking-tight text-primary-700 tabular-nums">S/. {{ flight.totalPrice | number:'1.2-2' }}</p>
-                      <p class="text-xs text-slate-500">{{ searchForm.passengers }} pax · {{ flight.classType | label }}</p>
-                    </div>
-                    <button type="button" uiButton size="sm" (click)="selectFlight(flight)">Seleccionar</button>
-                  </div>
+          <!-- Grilla de destinos populares (primeros 3) -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            @for (dest of destinations().slice(0, 3); track dest.id) {
+              <article style="background:#FFFFFF; border-radius:12px; box-shadow:0px 4px 16px rgba(26,51,77,0.06); overflow:hidden;">
+                <img
+                  [src]="getDestinationImage(dest)"
+                  [alt]="dest.city"
+                  style="width:100%; height:212px; object-fit:cover; display:block;"
+                />
+                <div style="padding:20px;">
+                  <p style="color:#64748B; font-size:12px; margin-bottom:6px;">
+                    {{ dest.country }} · {{ dest.type | label }}
+                  </p>
+                  <p style="color:#1E3A5F; font-size:24px; font-weight:700; margin-bottom:6px;">
+                    {{ dest.city }}
+                  </p>
+                  @if (dest.minPrice) {
+                    <p style="color:#182B43; font-size:14px; margin-bottom:16px;">
+                      desde S/ {{ dest.minPrice | number:'1.0-0' }} / persona
+                    </p>
+                  } @else {
+                    <p style="color:#182B43; font-size:14px; margin-bottom:16px;">
+                      Consulta disponibilidad
+                    </p>
+                  }
+                  <button
+                    type="button"
+                    (click)="selectDestination(dest)"
+                    style="width:100%; background:#1E3A5F; color:#FFFFFF; border:none; border-radius:8px; padding:12px; font-size:14px; font-weight:600; cursor:pointer;"
+                  >
+                    Armar mi viaje
+                  </button>
                 </div>
               </article>
             }
           </div>
-        </div>
-      }
-
-      @if (searched() && allFlights().length === 0 && !loading()) {
-        <ui-card>
-          <ui-empty-state icon="✈️" title="No encontramos vuelos"
-            message="No encontramos vuelos para esa fecha. Prueba con otra fecha o quita filtros." />
-        </ui-card>
-      }
-
-      <!-- Recomendaciones (basadas en búsquedas anteriores) -->
-      @if (!searched() && recommendations().length > 0) {
-        <section>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-accent-700">Recomendados</p>
-          <h2 class="mt-1 text-2xl font-bold tracking-tight text-primary-700">Porque buscaste {{ busquedaTipos() }}</h2>
-          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            @for (rec of recommendations(); track rec.destination.id) {
-              <div class="flex flex-col rounded-2xl border border-slate-900/[0.06] bg-white p-5 shadow-card">
-                <p class="text-lg font-bold text-primary-700">{{ rec.destination.city }}</p>
-                <p class="text-sm text-slate-500">{{ rec.destination.country }}</p>
-                <p class="mt-2 flex-1 text-sm italic text-slate-500">{{ rec.reason }}</p>
-                <button type="button" uiButton size="sm" class="mt-4" (click)="armarViaje(rec.destination.id)"
-                  [disabled]="armando() === rec.destination.id">
-                  {{ armando() === rec.destination.id ? 'Preparando...' : 'Armar mi viaje' }}
-                </button>
-              </div>
-            }
-          </div>
         </section>
       }
 
-      <!-- Destinos populares (solo antes de buscar) -->
+      <!-- ═══════════════════════════════════════════
+           BANDA DE CARACTERÍSTICAS — fondo #E9EEF4
+      ═══════════════════════════════════════════ -->
       @if (!searched()) {
-        <section>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-accent-700">Inspírate</p>
-          <h2 class="mt-1 text-2xl font-bold tracking-tight text-primary-700">Destinos populares</h2>
-          <p class="mt-1 text-sm text-slate-500">Elige uno y completa la fecha para ver sus vuelos.</p>
-          <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-            @for (dest of destinations(); track dest.id) {
-              <button type="button" (click)="selectDestination(dest)"
-                [attr.aria-pressed]="searchForm.destinationId == dest.id"
-                class="group rounded-2xl border bg-white p-4 text-left shadow-card transition hover:shadow-raised"
-                [ngClass]="searchForm.destinationId == dest.id ? 'border-accent-500 ring-2 ring-accent-500/30' : 'border-slate-900/[0.06]'">
-                <span class="flex items-start justify-between gap-2">
-                  <span>
-                    <span class="block font-bold text-primary-700">{{ dest.city }}</span>
-                    <span class="block text-xs text-slate-500">{{ dest.country }}</span>
-                  </span>
-                  @if (searchForm.destinationId == dest.id) {
-                    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-accent-600 text-[11px] text-white" aria-hidden="true">✓</span>
-                  }
-                </span>
-                <span class="mt-3 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                  [ngClass]="{
-                    'bg-primary-50 text-primary-700': dest.type === 'PLAYA',
-                    'bg-slate-100 text-slate-700': dest.type === 'CIUDAD',
-                    'bg-success-50 text-success-700': dest.type === 'AVENTURA',
-                    'bg-accent-50 text-accent-700': dest.type === 'CULTURA'
-                  }">
-                  {{ dest.type | label }}
-                </span>
-              </button>
-            }
+        <section style="background:#E9EEF4; padding:28px 80px;">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div>
+              <p style="color:#1E3A5F; font-size:18px; font-weight:600; margin-bottom:4px;">A tu medida</p>
+              <p style="color:#64748B; font-size:14px;">Elige solo lo que necesitas.</p>
+            </div>
+            <div>
+              <p style="color:#1E3A5F; font-size:18px; font-weight:600; margin-bottom:4px;">Precios en soles</p>
+              <p style="color:#64748B; font-size:14px;">Sin sorpresas al confirmar.</p>
+            </div>
+            <div>
+              <p style="color:#1E3A5F; font-size:18px; font-weight:600; margin-bottom:4px;">Cerca de ti</p>
+              <p style="color:#64748B; font-size:14px;">Asesoría local en cada paso.</p>
+            </div>
           </div>
         </section>
       }
+
+      <!-- ═══════════════════════════════════════════
+           RESULTADOS DE BÚSQUEDA
+      ═══════════════════════════════════════════ -->
+      @if (allFlights().length > 0 || (searched() && !loading())) {
+        <section style="background:#F5F7FA; padding:40px 80px;">
+
+          @if (allFlights().length > 0) {
+            <div class="flex flex-col gap-5 lg:flex-row">
+
+              <!-- Panel de filtros -->
+              <aside class="w-full shrink-0 self-start rounded-2xl border border-slate-900/[0.06] bg-white p-5 shadow-card lg:sticky lg:top-24 lg:w-72">
+                <h3 style="color:#1E3A5F; font-size:18px; font-weight:700; margin-bottom:16px;">Filtros</h3>
+
+                <!-- Ordenar por -->
+                <div style="margin-bottom:16px;">
+                  <label style="display:block; font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Ordenar por</label>
+                  <select
+                    [(ngModel)]="filters.sortBy"
+                    style="width:100%; background:#F5F7FA; border:1px solid #E2E8F0; border-radius:8px; padding:10px; font-size:14px; color:#182B43; outline:none;"
+                  >
+                    <option value="cercania">Cercanía a la fecha</option>
+                    <option value="precio">Precio</option>
+                    <option value="duracion">Duración</option>
+                  </select>
+                </div>
+
+                <!-- Precio por persona -->
+                <div style="margin-bottom:16px;">
+                  <p style="font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">Precio por persona</p>
+                  <div class="flex gap-2">
+                    <input type="number" [(ngModel)]="filters.minPrice" placeholder="Mín" min="0" aria-label="Precio mínimo"
+                      style="width:50%; background:#F5F7FA; border:1px solid #E2E8F0; border-radius:8px; padding:10px; font-size:13px; color:#182B43; outline:none;" />
+                    <input type="number" [(ngModel)]="filters.maxPrice" placeholder="Máx" min="0" aria-label="Precio máximo"
+                      style="width:50%; background:#F5F7FA; border:1px solid #E2E8F0; border-radius:8px; padding:10px; font-size:13px; color:#182B43; outline:none;" />
+                  </div>
+                </div>
+
+                <!-- Duración máxima -->
+                <div style="margin-bottom:16px;">
+                  <label for="duracion-max" style="display:block; font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">
+                    Duración máxima: <span style="color:#1E3A5F; text-transform:none; font-weight:400;">{{ filters.maxDuration ? (filters.maxDuration | duracion) : 'Cualquiera' }}</span>
+                  </label>
+                  <input id="duracion-max" type="range" [(ngModel)]="filters.maxDuration"
+                    min="0" [max]="maxDurationAvailable()" step="30"
+                    class="w-full accent-primary-600" />
+                </div>
+
+                <!-- Escalas -->
+                <fieldset style="margin-bottom:16px; border:none; padding:0;">
+                  <legend style="font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">Escalas</legend>
+                  <div class="flex flex-wrap gap-2">
+                    @for (opt of stopsOptions; track opt.value) {
+                      <label class="cursor-pointer">
+                        <input type="radio" name="stops" [value]="opt.value" [(ngModel)]="filters.stops" class="peer sr-only" />
+                        <span class="inline-block rounded-full border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 transition peer-checked:border-primary-600 peer-checked:bg-primary-600 peer-checked:text-white">{{ opt.label }}</span>
+                      </label>
+                    }
+                  </div>
+                </fieldset>
+
+                <!-- Aerolínea -->
+                @if (airlines().length > 1) {
+                  <fieldset style="margin-bottom:16px; border:none; padding:0;">
+                    <legend style="font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">Aerolínea</legend>
+                    <div class="space-y-2">
+                      @for (airline of airlines(); track airline) {
+                        <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+                          <input type="checkbox" [checked]="filters.airlines.includes(airline)"
+                            (change)="toggleAirline(airline)"
+                            class="h-4 w-4 rounded accent-primary-600" />
+                          {{ airline }}
+                        </label>
+                      }
+                    </div>
+                  </fieldset>
+                }
+
+                <button type="button" (click)="resetFilters()"
+                  style="font-size:13px; color:#64748B; background:none; border:none; cursor:pointer; padding:0; text-decoration:underline;">
+                  Limpiar filtros
+                </button>
+              </aside>
+
+              <!-- Lista de resultados -->
+              <div class="flex-1 space-y-4">
+                <div>
+                  <p style="color:#C0392B; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px;">PASO 1 · VUELOS DISPONIBLES</p>
+                  <h2 style="color:#1E3A5F; font-size:24px; font-weight:700;">
+                    {{ filteredFlights().length }} vuelo{{ filteredFlights().length !== 1 ? 's' : '' }} disponible{{ filteredFlights().length !== 1 ? 's' : '' }}
+                  </h2>
+                </div>
+
+                @if (filteredFlights().length === 0) {
+                  <div style="background:#FFFFFF; border-radius:12px; padding:40px; text-align:center;">
+                    <p style="font-size:32px; margin-bottom:12px;">✈️</p>
+                    <p style="color:#1E3A5F; font-size:18px; font-weight:700; margin-bottom:8px;">Sin vuelos con esos filtros</p>
+                    <p style="color:#64748B; font-size:14px;">No encontramos vuelos para esa fecha. Prueba con otra fecha o quita filtros.</p>
+                  </div>
+                }
+
+                @for (flight of filteredFlights(); track flight.id) {
+                  <article style="background:#FFFFFF; border-radius:12px; border:1px solid rgba(0,0,0,0.06); padding:20px; box-shadow:0 4px 12px rgba(10,37,64,0.04); transition:box-shadow 0.2s;">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div class="flex min-w-0 flex-1 gap-4">
+                        <span style="display:flex; align-items:center; justify-content:center; width:44px; height:44px; background:#F0F5FA; border-radius:12px; font-size:20px; flex-shrink:0;" aria-hidden="true">✈️</span>
+                        <div class="min-w-0">
+                          <p style="color:#1E3A5F; font-weight:700; font-size:15px;">{{ flight.airline }} · {{ flight.flightNumber }}</p>
+                          <p style="color:#182B43; font-size:14px; margin-top:4px;">
+                            {{ flight.origin?.city }} → {{ flight.destination?.city }} ·
+                            {{ flight.stops === 0 ? 'Directo' : flight.stops === 1 ? '1 escala' : flight.stops + ' escalas' }}
+                          </p>
+                          <p style="color:#64748B; font-size:12px; margin-top:4px;">
+                            Salida {{ flight.departureDate | date:'dd MMM yyyy, HH:mm':'UTC':'es-PE' }}
+                            · Llegada {{ flight.arrivalDate | date:'dd MMM yyyy, HH:mm':'UTC':'es-PE' }}
+                            · {{ flight.durationMinutes | duracion }}
+                          </p>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-between gap-4 border-t border-slate-100 pt-4 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
+                        <div class="sm:text-right">
+                          <p style="color:#1E3A5F; font-size:24px; font-weight:800;">S/. {{ flight.totalPrice | number:'1.2-2' }}</p>
+                          <p style="color:#64748B; font-size:12px;">{{ searchForm.passengers }} pax · {{ flight.classType | label }}</p>
+                        </div>
+                        <button
+                          type="button"
+                          (click)="selectFlight(flight)"
+                          style="background:#C0392B; color:#FFFFFF; border:none; border-radius:8px; padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap;"
+                        >
+                          Seleccionar
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                }
+              </div>
+            </div>
+          }
+
+          @if (searched() && allFlights().length === 0 && !loading()) {
+            <div style="background:#FFFFFF; border-radius:12px; padding:60px 40px; text-align:center;">
+              <p style="font-size:48px; margin-bottom:16px;">✈️</p>
+              <p style="color:#1E3A5F; font-size:22px; font-weight:700; margin-bottom:8px;">No encontramos vuelos</p>
+              <p style="color:#64748B; font-size:15px;">No encontramos vuelos para esa fecha. Prueba con otra fecha o quita filtros.</p>
+            </div>
+          }
+        </section>
+      }
+
     </div>
   `,
 })
@@ -552,6 +760,19 @@ export class SearchComponent implements OnInit {
     return tipos.map((t) => MAP[t] ?? t.toLowerCase()).join(' y ');
   }
 
+  /** Devuelve la URL de imagen para un destino dado su nombre de ciudad o tipo. */
+  getDestinationImage(dest: any): string {
+    if (dest.imageUrl) return dest.imageUrl;
+    const cityKey = (dest.city ?? '').toLowerCase();
+    const cityMatch = CITY_IMAGE_MAP[cityKey];
+    if (cityMatch) return cityMatch;
+    // Coincidencia parcial
+    for (const key of Object.keys(CITY_IMAGE_MAP)) {
+      if (cityKey.includes(key) || key.includes(cityKey)) return CITY_IMAGE_MAP[key];
+    }
+    return TYPE_IMAGE_MAP[dest.type] ?? DEFAULT_IMAGE;
+  }
+
   /** Botón "Armar mi viaje": pide un quick-package y navega al armador. */
   armarViaje(destinationId: number) {
     this.armando.set(destinationId);
@@ -590,6 +811,8 @@ export class SearchComponent implements OnInit {
       this.draftService.recordViewedDestinationType(dest.type);
     }
     this.onRouteChange();
+    // Hacer scroll al buscador
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   selectFlight(flight: any) {

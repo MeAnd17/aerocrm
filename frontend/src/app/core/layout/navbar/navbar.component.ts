@@ -38,8 +38,8 @@ const ADMIN_LINKS: NavLink[] = [
   standalone: true,
   imports: [RouterLink, RouterLinkActive, TitleCasePipe, ButtonComponent, BrandMarkComponent],
   template: `
-    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <nav class="mx-auto flex h-16 lg:h-[72px] max-w-7xl items-center justify-between gap-4 px-4 lg:px-10" aria-label="Principal">
+    <header class="sticky top-0 z-30 border-b border-brand-200 bg-white/95 backdrop-blur-md">
+      <nav class="mx-auto flex h-16 lg:h-[83px] max-w-7xl items-center justify-between gap-4 px-4 lg:px-10" aria-label="Principal">
         <a [routerLink]="user() ? '/home' : '/explore'" class="flex items-center gap-2.5 shrink-0" aria-label="Expertia Travel, ir al inicio">
           <app-brand-mark size="lg" />
         </a>
@@ -47,59 +47,64 @@ const ADMIN_LINKS: NavLink[] = [
         <!-- Escritorio -->
         <div class="hidden lg:flex items-center gap-1 self-stretch">
           @for (link of links(); track link.path) {
-            <a [routerLink]="link.path" routerLinkActive="!text-accent-700 !border-accent-500"
-              class="flex items-center border-b-2 border-transparent px-3 text-sm font-medium text-slate-600 transition hover:text-primary-700">{{ link.label }}</a>
+            <a [routerLink]="link.path" routerLinkActive="!text-primary-600 !border-primary-600"
+              class="flex items-center border-b-2 border-transparent px-3 text-sm font-medium transition hover:text-primary-600"
+              style="color:#1E3A5F;">{{ link.label }}</a>
           }
         </div>
 
         <div class="hidden lg:flex items-center gap-3">
           @if (draft.hasDraft()) {
             <a routerLink="/packages/new"
-              class="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-3.5 py-1.5 text-sm font-semibold text-accent-700 hover:bg-accent-100">
-              <span class="h-2 w-2 rounded-full bg-accent-500 animate-pulse" aria-hidden="true"></span>
+              class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-3.5 py-1.5 text-sm font-semibold text-primary-600 hover:bg-primary-100">
+              <span class="h-2 w-2 rounded-full bg-primary-600 animate-pulse" aria-hidden="true"></span>
               Continuar paquete
             </a>
           }
           @if (user(); as u) {
-            <div class="flex items-center gap-2.5 border-l border-slate-200 pl-4">
-              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-700 text-sm font-bold text-white" aria-hidden="true">{{ initials() }}</span>
+            <div class="flex items-center gap-2.5 border-l border-brand-200 pl-4">
+              <span class="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white" style="background:#1E3A5F;" aria-hidden="true">{{ initials() }}</span>
               <div class="leading-tight">
-                <p class="text-sm font-semibold text-primary-700">{{ u.firstName }}</p>
+                <p class="text-sm font-semibold" style="color:#1E3A5F;">{{ u.firstName }}</p>
                 @if (u.membershipLevel) {
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-success-700">{{ u.membershipLevel | titlecase }}</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-success-600">{{ u.membershipLevel | titlecase }}</p>
                 }
               </div>
             </div>
             <button type="button" uiButton variant="ghost" size="sm" (click)="logout()">Cerrar sesión</button>
           } @else {
-            <a routerLink="/login" uiButton variant="ghost" size="sm">Iniciar sesión</a>
-            <a routerLink="/register" uiButton size="sm">Crear cuenta</a>
+            <a routerLink="/login"
+              class="text-sm font-medium px-3 py-2 rounded-lg transition hover:bg-slate-100"
+              style="color:#1E3A5F;">Iniciar sesión</a>
+            <a routerLink="/register"
+              class="text-sm font-semibold text-white rounded-lg transition hover:opacity-90"
+              style="background:#1E3A5F; padding:13px 20px; border-radius:8px;">Crear cuenta</a>
           }
         </div>
 
         <!-- Teléfono -->
-        <button type="button" class="lg:hidden rounded-full p-2 text-primary-700 hover:bg-slate-100"
+        <button type="button" class="lg:hidden rounded-full p-2 text-brand-600 hover:bg-slate-100"
           (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-controls="menu-movil" aria-label="Abrir menú">
           <span class="block h-6 w-6 text-xl leading-6 text-center">{{ open() ? '✕' : '☰' }}</span>
         </button>
       </nav>
 
       @if (open()) {
-        <div id="menu-movil" class="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-float">
+        <div id="menu-movil" class="lg:hidden border-t border-brand-200 bg-white px-4 py-3 space-y-1 shadow-float">
           @if (user(); as u) {
             <div class="flex items-center gap-3 px-3 pb-3">
-              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-700 text-sm font-bold text-white" aria-hidden="true">{{ initials() }}</span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white" aria-hidden="true">{{ initials() }}</span>
               <p class="text-sm leading-tight">
-                <span class="block font-semibold text-primary-700">{{ u.firstName }} {{ u.lastName }}</span>
-                @if (u.membershipLevel) { <span class="block text-[11px] font-bold uppercase tracking-wider text-success-700">{{ u.membershipLevel | titlecase }}</span> }
+                <span class="block font-semibold text-brand-600">{{ u.firstName }} {{ u.lastName }}</span>
+                @if (u.membershipLevel) { <span class="block text-[11px] font-bold uppercase tracking-wider text-success-600">{{ u.membershipLevel | titlecase }}</span> }
               </p>
             </div>
           }
           @if (draft.hasDraft()) {
-            <a routerLink="/packages/new" class="block rounded-xl bg-accent-50 px-3 py-2.5 text-sm font-semibold text-accent-700">Continuar paquete</a>
+            <a routerLink="/packages/new" class="block rounded-xl bg-primary-50 px-3 py-2.5 text-sm font-semibold text-primary-600">Continuar paquete</a>
           }
           @for (link of links(); track link.path) {
-            <a [routerLink]="link.path" routerLinkActive="bg-primary-50 !text-primary-700 font-semibold"
+            <a [routerLink]="link.path" routerLinkActive="bg-brand-100 !text-brand-600 font-semibold"
               class="block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50">{{ link.label }}</a>
           }
           <div class="pt-2">
