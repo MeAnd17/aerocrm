@@ -77,7 +77,7 @@ import { AuthService } from '../../../core/services/auth.service';
                 (form.confirmPassword && form.password !== form.confirmPassword) ||
                 passwordIsWeak()
               )"
-              class="w-full bg-accent-600 hover:bg-accent-700 text-white font-semibold py-3 rounded-full transition disabled:opacity-50 disabled:cursor-not-allowed">
+              class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-full transition disabled:opacity-50 disabled:cursor-not-allowed">
               Continuar →
             </button>
           </form>
@@ -132,7 +132,7 @@ import { AuthService } from '../../../core/services/auth.service';
 
             <div class="flex gap-3">
               <button (click)="submit()" [disabled]="loading()"
-                class="flex-1 bg-accent-600 hover:bg-accent-700 text-white font-semibold py-3 rounded-full transition disabled:opacity-50">
+                class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-full transition disabled:opacity-50">
                 {{ loading() ? 'Creando cuenta...' : 'Crear cuenta' }}
               </button>
               <button (click)="submit()" class="text-sm text-slate-400 hover:text-slate-600 px-3">Omitir</button>

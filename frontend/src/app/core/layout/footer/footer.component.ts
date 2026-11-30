@@ -18,41 +18,41 @@ interface FooterLink {
   imports: [RouterLink, BrandMarkComponent],
   template: `
     @if (!isAdmin()) {
-      <footer class="no-print print:hidden mt-16 bg-primary-700 text-primary-200">
-        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:px-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="sm:col-span-2 lg:col-span-2 max-w-sm">
-            <div class="flex items-center gap-2.5">
-              <app-brand-mark [onDark]="true" />
-              <span class="leading-none">
-                <span class="block text-[17px] font-extrabold tracking-tight text-white">Expertia Travel</span>
-              </span>
-            </div>
-            <p class="mt-4 text-sm leading-relaxed">
-              Arma tu paquete de viaje en un solo flujo: vuelo, hotel, actividades y extras.
+      <footer class="no-print print:hidden mt-16" style="background-color:#1E3A5F;">
+        <div class="mx-auto flex flex-col gap-8 max-w-7xl px-4 py-10 lg:px-10 sm:flex-row sm:items-start sm:justify-between">
+          <div class="max-w-xs">
+            <app-brand-mark [onDark]="true" />
+            <p class="mt-3 text-sm font-bold" style="color:#FFFFFF;">
+              expertia travel. · Perú, contigo en cada viaje
+            </p>
+            <p class="mt-2 text-xs leading-relaxed" style="color:#D1DCE9;">
+              Arma tu paquete en un solo flujo: vuelo, hotel, actividades y extras.
               Cada compra suma puntos para tu nivel de membresía.
             </p>
           </div>
 
           <nav aria-label="Plataforma">
             <p class="text-sm font-bold text-white">Explora</p>
-            <ul class="mt-3 space-y-2 text-sm">
+            <ul class="mt-3 space-y-2 text-xs" style="color:#D1DCE9;">
               @for (link of exploreLinks; track link.path) {
-                <li><a [routerLink]="link.path" class="hover:text-white">{{ link.label }}</a></li>
+                <li><a [routerLink]="link.path" class="hover:text-white transition-colors">{{ link.label }}</a></li>
               }
             </ul>
           </nav>
 
           <nav aria-label="Tu cuenta">
             <p class="text-sm font-bold text-white">Tu cuenta</p>
-            <ul class="mt-3 space-y-2 text-sm">
+            <ul class="mt-3 space-y-2 text-xs" style="color:#D1DCE9;">
               @for (link of accountLinks(); track link.path) {
-                <li><a [routerLink]="link.path" class="hover:text-white">{{ link.label }}</a></li>
+                <li><a [routerLink]="link.path" class="hover:text-white transition-colors">{{ link.label }}</a></li>
               }
             </ul>
           </nav>
         </div>
-        <div class="border-t border-white/10">
-          <p class="mx-auto max-w-7xl px-4 py-5 text-xs lg:px-10">© {{ year }} Expertia Travel S.A.C.</p>
+        <div style="border-top:1px solid rgba(255,255,255,0.12);">
+          <p class="mx-auto max-w-7xl px-4 py-4 text-xs lg:px-10" style="color:#D1DCE9;">
+            © {{ year }} Expertia Travel S.A.C.
+          </p>
         </div>
       </footer>
     }

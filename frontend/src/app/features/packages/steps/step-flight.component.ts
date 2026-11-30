@@ -93,7 +93,7 @@ import { apiErrorMessage } from '../../../core/services/api-error';
           <button
             (click)="buscarRegreso()"
             [disabled]="buscando()"
-            class="bg-accent-600 text-white text-sm font-semibold px-3 py-1.5 rounded-full hover:bg-accent-700 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap">
+            class="bg-primary-600 text-white text-sm font-semibold px-3 py-1.5 rounded-full hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap">
             @if (buscando()) { Buscando... } @else { Buscar }
           </button>
         </div>
@@ -141,7 +141,7 @@ import { apiErrorMessage } from '../../../core/services/api-error';
     <button
       (click)="continuar()"
       [disabled]="!state.flight() || !state.returnFlight()"
-      class="w-full bg-accent-600 text-white py-3 rounded-full font-semibold hover:bg-accent-700 transition disabled:opacity-40 disabled:cursor-not-allowed">
+      class="w-full bg-primary-600 text-white py-3 rounded-full font-semibold hover:bg-primary-700 transition disabled:opacity-40 disabled:cursor-not-allowed">
       Continuar → Ver contexto del destino
     </button>
   `,

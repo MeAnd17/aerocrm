@@ -184,7 +184,7 @@ import { apiErrorMessage } from '../../../core/services/api-error';
                   type="button"
                   (click)="aplicarCanje()"
                   [disabled]="loadingQuote()"
-                  class="px-4 py-2 bg-accent-600 text-white text-sm font-medium rounded-full hover:bg-accent-700 disabled:opacity-50 transition"
+                  class="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-full hover:bg-primary-700 disabled:opacity-50 transition"
                 >
                   Aplicar
                 </button>
@@ -243,7 +243,7 @@ import { apiErrorMessage } from '../../../core/services/api-error';
             </p>
             <div class="flex gap-3 flex-wrap">
               <button (click)="goToRegister()"
-                class="flex-1 bg-accent-600 hover:bg-accent-700 text-white py-2 px-4 rounded-full font-semibold text-sm transition min-w-[12rem]">
+              class="flex-1 bg-primary-600 hover:bg-primary-700 text-white py-2 px-4 rounded-full font-semibold text-sm transition min-w-[12rem]">
                 Registrarme
               </button>
               <button (click)="goToLogin()"
@@ -255,7 +255,7 @@ import { apiErrorMessage } from '../../../core/services/api-error';
         } @else {
           <div class="space-y-2">
             <button (click)="irAlPago()"
-              class="w-full bg-accent-600 hover:bg-accent-700 text-white py-3 rounded-full font-bold text-lg transition">
+              class="w-full bg-primary-600 hover:bg-primary-700 text-white py-3 rounded-full font-bold text-lg transition">
               Continuar al pago →
             </button>
             <button (click)="state.goTo(6)"

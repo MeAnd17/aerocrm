@@ -42,7 +42,7 @@ import { apiErrorMessage } from '../../core/services/api-error';
             </div>
           </div>
           <button (click)="saveProfile()" [disabled]="saving()"
-            class="mt-4 bg-accent-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-accent-700 transition disabled:opacity-50">
+            class="mt-4 bg-primary-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-primary-700 transition disabled:opacity-50">
             {{ saving() ? 'Guardando...' : 'Guardar cambios' }}
           </button>
         </div>
@@ -74,7 +74,7 @@ import { apiErrorMessage } from '../../core/services/api-error';
             </div>
           </div>
           <button (click)="saveDoc()" [disabled]="savingDoc()"
-            class="mt-4 bg-accent-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-accent-700 transition disabled:opacity-50">
+            class="mt-4 bg-primary-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-primary-700 transition disabled:opacity-50">
             {{ savingDoc() ? 'Guardando...' : 'Guardar documento' }}
           </button>
         </div>
@@ -165,7 +165,7 @@ import { apiErrorMessage } from '../../core/services/api-error';
                   </div>
                   <div class="flex gap-2">
                     <button (click)="saveEditTraveler(t.id)"
-                      class="bg-accent-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-accent-700 transition">
+                      class="bg-primary-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-primary-700 transition">
                       Guardar
                     </button>
                     <button (click)="cancelEditTraveler()"
@@ -194,7 +194,7 @@ import { apiErrorMessage } from '../../core/services/api-error';
               </div>
               <div class="flex gap-2">
                 <button (click)="addTraveler()"
-                  class="bg-accent-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-accent-700 transition">
+                  class="bg-primary-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-primary-700 transition">
                   Guardar viajero
                 </button>
                 <button (click)="showAddTraveler.set(false)"

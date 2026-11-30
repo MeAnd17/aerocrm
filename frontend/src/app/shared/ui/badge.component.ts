@@ -4,11 +4,11 @@ export type BadgeTone = 'neutral' | 'brand' | 'accent' | 'success' | 'warning' |
 
 const TONES: Record<BadgeTone, string> = {
   neutral: 'bg-slate-100 text-slate-600',
-  brand: 'bg-primary-50 text-primary-700',
-  accent: 'bg-accent-50 text-accent-700',
-  success: 'bg-success-50 text-success-700',
+  brand:   'bg-brand-100 text-brand-600',
+  accent:  'bg-primary-50 text-primary-600',
+  success: 'bg-success-50 text-success-600',
   warning: 'bg-amber-50 text-amber-800',
-  danger: 'bg-red-50 text-red-700',
+  danger:  'bg-red-50 text-red-700',
 };
 
 /**

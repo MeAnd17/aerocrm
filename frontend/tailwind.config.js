@@ -18,52 +18,81 @@ module.exports = {
     { pattern: /text-(emerald|amber|red|purple|blue|gray|orange|slate)-(300|400)/ },
     { pattern: /border-(emerald|amber|red|purple|blue|gray|orange|slate)-(500|600)/ },
     { pattern: /border-l-(emerald|amber|red|purple|blue|gray|orange)-(400|500)/ },
+    // Figma status badges (safelist so [ngClass] dynamic bindings are not purged)
+    'bg-status-confirmed', 'text-status-confirmed',
+    'bg-status-pending', 'text-status-pending',
+    'bg-status-en-curso', 'text-status-en-curso',
+    'bg-status-completed', 'text-status-completed',
+    'bg-status-cancelled', 'text-status-cancelled',
     // Animation
     'animate-pulse', 'animate-spin', 'animate-enter',
   ],
   theme: {
     extend: {
       colors: {
-        // Tokens de AeroCRM (TS-008), tomados de la maqueta de referencia (Google Stitch,
-        // sistema "Andean Horizon"). Las pantallas usan primary-*, accent-* y success-*;
-        // cambiar aquí cambia toda la plataforma.
-        // primary: azul marino. Encabezados, textos fuertes, enlaces y superficies de marca (700 = #0A2540).
+        // ── Figma "Expertia Travel" design system tokens ──────────────────────
+        // primary: rojo carmín (#C0392B). Superficies de marca: navbar, hero, footer,
+        // botones CTA principales y barra de progreso activa.
         primary: {
-          50: '#f0f5fd',
-          100: '#e1ebfa',
-          200: '#c3d5ee',
-          300: '#97b2d6',
-          400: '#6585b3',
-          500: '#3d5c82',
-          600: '#1b3a5c',
-          700: '#0a2540',
-          800: '#071b31',
-          900: '#000f22',
+          50:  '#fdf2f1',
+          100: '#fce4e2',
+          200: '#f9cac7',
+          300: '#f4a09b',
+          400: '#ec6d66',
+          500: '#df4038',
+          600: '#c0392b',   // ← color base Figma (#C0392B)
+          700: '#a12f24',
+          800: '#85271e',
+          900: '#6e251f',
         },
-        // accent: naranja atardecer. Solo para la acción principal, el paso activo y lo seleccionado.
-        // 500 (#FF5A1F) es el de la maqueta; los botones usan 600 para que el texto blanco
-        // cumpla el contraste AA de WCAG 2.1 que pide el Plan de Calidad.
+        // brand: azul marino (#1E3A5F). Textos fuertes, encabezados, iconos y superficies secundarias.
+        brand: {
+          50:  '#f0f5fa',
+          100: '#e9eef5',   // fondo sección info (#E9EEF5)
+          200: '#d6dfe9',   // borde inputs (#D6DFE9)
+          300: '#d1dce9',   // texto subtítulo hero / links footer (#D1DCE9)
+          400: '#446081',   // barra rewards fondo (#446081)
+          500: '#245fa2',   // estado EN_CURSO texto (#245FA2)
+          600: '#1e3a5f',   // azul marino base (#1E3A5F)
+          700: '#182b43',   // texto principal (#182B43)
+          800: '#0f1f30',
+          900: '#071320',
+        },
+        // accent: salmón/hover (#EDB39F). Hover nav activo, barra rewards relleno.
         accent: {
-          50: '#fff6f1',
-          100: '#ffe9dd',
-          200: '#ffcfb8',
-          300: '#ffb59e',
-          400: '#ff8a5c',
-          500: '#ff5a1f',
-          600: '#c93d0a',
-          700: '#ae3200',
-          800: '#852400',
-          900: '#521300',
+          50:  '#fdf5f2',
+          100: '#fce9e2',
+          200: '#f9d3c5',
+          300: '#f4b89f',   // supertítulo hero / hover (#E7B9A9 ~ cercano)
+          400: '#edb39f',   // hover nav activo / barra rewards (#EDB39F)
+          500: '#e7b9a9',   // supertítulo hero (#E7B9A9)
+          600: '#c9896e',
+          700: '#ae6248',
+          800: '#8f4e39',
+          900: '#6e3c2d',
         },
-        // success: verde valle. Ahorros, descuentos, estados confirmados y puntos ganados.
+        // success: verde (#287053 / fondo #EAF5EE)
         success: {
-          50: '#ecfdf5',
+          50:  '#eaf5ee',   // fondo badge Confirmado (#EAF5EE)
           100: '#d1fae5',
           200: '#a7f3d0',
           500: '#10b981',
-          600: '#059669',
-          700: '#047857',
+          600: '#287053',   // texto badge Confirmado (#287053)
+          700: '#1f5c43',
           800: '#065f46',
+        },
+        // Status badge tokens (Figma exact values)
+        status: {
+          'confirmed-bg':  '#EAF5EE',
+          'confirmed-fg':  '#287053',
+          'pending-bg':    '#FFF4D6',
+          'pending-fg':    '#8A6117',
+          'en-curso-bg':   '#EAF1FB',
+          'en-curso-fg':   '#245FA2',
+          'completed-bg':  '#EDF0F4',
+          'completed-fg':  '#536174',
+          'cancelled-bg':  '#FCEBE8',
+          'cancelled-fg':  '#A7342C',
         },
         // Paletas heredadas del sistema anterior (docs/HEREDADO.md). No usar en pantallas nuevas.
         navy: {
@@ -88,7 +117,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       boxShadow: {
