@@ -119,7 +119,7 @@ import { apiErrorMessage } from '../../../core/services/api-error';
           <button
             type="submit"
             [disabled]="loading() || !canSubmit()"
-            class="mt-2 bg-accent-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-accent-700 transition disabled:opacity-50 w-full">
+            class="mt-2 bg-primary-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-primary-700 transition disabled:opacity-50 w-full">
             {{ loading() ? 'Guardando...' : 'Cambiar contraseña' }}
           </button>
 

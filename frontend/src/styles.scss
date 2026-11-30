@@ -2,8 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Custom CSS variables for the navy+gold palette ─────────────────────── */
+/* ── Figma "Expertia Travel" design system CSS variables ─────────────────── */
 :root {
+  /* Primario: rojo carmín (CTA, navbar, hero, footer) */
+  --primary:        #C0392B;
+  --primary-light:  #fdf2f1;
+  --primary-dark:   #a12f24;
+  /* Marca: azul marino (textos, encabezados, superficies secundarias) */
+  --brand:          #1E3A5F;
+  --brand-text:     #182B43;
+  /* Fondo y bordes */
+  --bg-page:        #F5F7FA;
+  --bg-card:        #FFFFFF;
+  --bg-info:        #E9EEF5;
+  --border-input:   #D6DFE9;
+  --border-card:    #E2E8F0;
+  /* Texto */
+  --text-main:      #182B43;
+  --text-secondary: #64748B;
+  --text-muted:     #475569;
+  /* Estados de reserva */
+  --status-confirmed-bg: #EAF5EE;  --status-confirmed-fg: #287053;
+  --status-pending-bg:   #FFF4D6;  --status-pending-fg:   #8A6117;
+  --status-en-curso-bg:  #EAF1FB;  --status-en-curso-fg:  #245FA2;
+  --status-completed-bg: #EDF0F4;  --status-completed-fg: #536174;
+  --status-cancelled-bg: #FCEBE8;  --status-cancelled-fg: #A7342C;
+  /* Paleta heredada (no usar en pantallas nuevas) */
   --navy-950: #050d1a;
   --navy-900: #0a1628;
   --navy-800: #0f2040;
@@ -25,10 +49,10 @@
 * { box-sizing: border-box; }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  /* Fondo claro común a todas las pantallas de AeroCRM (TS-008). */
-  background-color: #f8fafc;
-  color: #0f172a;
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* Fondo claro del diseño Figma de AeroCRM. */
+  background-color: #F5F7FA;
+  color: #182B43;
   margin: 0;
   padding: 0;
   min-height: 100vh;
@@ -238,6 +262,14 @@ body {
 .departure-row.status-boarding { border-left: 4px solid #8b5cf6; }
 .departure-row.status-cancelled { border-left: 4px solid #ef4444; opacity: 0.7; }
 .departure-row.status-on_time { border-left: 4px solid #10b981; }
+
+/* ── Figma status badges (exact design-system colors) ───────────────────── */
+/* Used as CSS classes when Tailwind's JIT can't see dynamic [ngClass] values. */
+.badge-status-confirmado  { background-color: var(--status-confirmed-bg) !important; color: var(--status-confirmed-fg) !important; }
+.badge-status-pendiente   { background-color: var(--status-pending-bg)   !important; color: var(--status-pending-fg)   !important; }
+.badge-status-en-curso    { background-color: var(--status-en-curso-bg)  !important; color: var(--status-en-curso-fg)  !important; }
+.badge-status-completado  { background-color: var(--status-completed-bg) !important; color: var(--status-completed-fg) !important; }
+.badge-status-cancelado   { background-color: var(--status-cancelled-bg) !important; color: var(--status-cancelled-fg) !important; }
 
 /* ── Animations ───────────────────────────────────────────────────────────── */
 .animate-enter { animation: slideInTop 0.35s cubic-bezier(0.16,1,0.3,1); }

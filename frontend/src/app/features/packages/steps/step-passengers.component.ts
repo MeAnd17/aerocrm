@@ -160,7 +160,7 @@ interface ClienteMe {
         <button
           (click)="continuar()"
           [disabled]="guardando()"
-          class="flex-1 bg-accent-600 text-white py-2.5 rounded-full font-semibold hover:bg-accent-700 transition text-sm disabled:opacity-50 min-w-[12rem]">
+          class="flex-1 bg-primary-600 text-white py-2.5 rounded-full font-semibold hover:bg-primary-700 transition text-sm disabled:opacity-50 min-w-[12rem]">
           @if (guardando()) { Guardando… } @else { Continuar }
         </button>
         <button

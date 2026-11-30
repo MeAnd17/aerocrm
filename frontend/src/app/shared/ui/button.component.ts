@@ -7,9 +7,9 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 // la secundaria, borde gris con texto azul marino.
 const BASE = 'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition focus:outline-none focus-visible:ring-4 disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0';
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent-600 text-white shadow-sm hover:bg-accent-700 hover:-translate-y-px focus-visible:ring-accent-500/25',
-  secondary: 'bg-white text-primary-700 border-[1.5px] border-slate-300 hover:bg-slate-50 hover:border-primary-300 focus-visible:ring-primary-500/20',
-  ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-primary-700 focus-visible:ring-primary-500/20',
+  primary: 'bg-primary-600 text-white shadow-sm hover:bg-primary-700 hover:-translate-y-px focus-visible:ring-primary-500/25',
+  secondary: 'bg-white text-brand-600 border-[1.5px] border-slate-300 hover:bg-slate-50 hover:border-brand-300 focus-visible:ring-brand-500/20',
+  ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-brand-600 focus-visible:ring-brand-500/20',
   danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500/25',
 };
 const SIZES: Record<ButtonSize, string> = {

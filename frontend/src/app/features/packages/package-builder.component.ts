@@ -57,16 +57,16 @@ import { BadgeComponent, ButtonComponent } from '../../shared/ui';
             <li class="flex shrink-0 items-center gap-2 rounded-full border px-2.5 py-1.5 pr-3.5 transition"
               [attr.aria-current]="state.step() === s.n ? 'step' : null"
               [ngClass]="state.step() === s.n
-                ? 'border-accent-500 bg-accent-50'
+                ? 'border-primary-500 bg-primary-50'
                 : state.step() > s.n ? 'border-transparent bg-primary-50' : 'border-transparent opacity-50'">
               <span class="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold"
                 [ngClass]="state.step() === s.n
-                  ? 'bg-accent-600 text-white'
+                  ? 'bg-primary-600 text-white'
                   : state.step() > s.n ? 'bg-primary-700 text-success-200' : 'bg-slate-200 text-slate-500'">
                 {{ state.step() > s.n ? '✓' : s.n }}
               </span>
               <span class="text-xs font-semibold"
-                [ngClass]="state.step() === s.n ? 'text-accent-700' : state.step() > s.n ? 'text-primary-700' : 'text-slate-500'">{{ s.label }}</span>
+                [ngClass]="state.step() === s.n ? 'text-primary-700' : state.step() > s.n ? 'text-primary-700' : 'text-slate-500'">{{ s.label }}</span>
             </li>
           }
         </ol>
@@ -78,7 +78,7 @@ import { BadgeComponent, ButtonComponent } from '../../shared/ui';
             <div class="bg-white rounded-2xl border border-slate-900/[0.06] shadow-card p-6 text-center space-y-3">
               <p class="text-slate-700 font-medium">Todavía no elegiste un vuelo.</p>
               <p class="text-sm text-slate-500">El paquete se arma a partir del vuelo: búscalo y pulsa «Seleccionar».</p>
-              <button (click)="goToSearch()" class="inline-block bg-accent-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-accent-700">Buscar vuelos</button>
+              <button (click)="goToSearch()" class="inline-block bg-primary-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-primary-700">Buscar vuelos</button>
             </div>
           }
 

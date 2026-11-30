@@ -91,7 +91,7 @@ import { PackageBuilderState } from '../package-builder.state';
     <div class="flex flex-wrap gap-3">
       <button
         (click)="state.goTo(3)"
-        class="flex-1 bg-accent-600 text-white py-3 rounded-full font-semibold hover:bg-accent-700 transition min-w-[12rem]">
+        class="flex-1 bg-primary-600 text-white py-3 rounded-full font-semibold hover:bg-primary-700 transition min-w-[12rem]">
         Continuar → Elegir hotel
       </button>
       <button

@@ -95,11 +95,11 @@ interface Resena {
             </div>
             <span class="px-3 py-1 rounded-full text-sm font-semibold"
               [ngClass]="{
-                'bg-yellow-100 text-yellow-700': reserva()!.status === 'PENDIENTE',
-                'bg-green-100 text-green-700':  reserva()!.status === 'CONFIRMADO',
-                'bg-primary-100 text-primary-700':    reserva()!.status === 'EN_CURSO',
-                'bg-slate-100 text-slate-700':    reserva()!.status === 'COMPLETADO',
-                'bg-red-100 text-red-600':      reserva()!.status === 'CANCELADO'
+                'badge-status-pendiente':  reserva()!.status === 'PENDIENTE',
+                'badge-status-confirmado': reserva()!.status === 'CONFIRMADO',
+                'badge-status-en-curso':   reserva()!.status === 'EN_CURSO',
+                'badge-status-completado': reserva()!.status === 'COMPLETADO',
+                'badge-status-cancelado':  reserva()!.status === 'CANCELADO'
               }">
               {{ reserva()!.status | label }}
             </span>

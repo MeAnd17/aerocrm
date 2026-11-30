@@ -105,7 +105,7 @@ interface DestinationReviews {
 
         <button
           (click)="goToBuilder()"
-          class="block w-full text-center bg-accent-600 text-white py-3 rounded-full font-semibold hover:bg-accent-700 transition"
+          class="block w-full text-center bg-primary-600 text-white py-3 rounded-full font-semibold hover:bg-primary-700 transition"
         >
           Armar mi viaje a {{ destination().city }} →
         </button>

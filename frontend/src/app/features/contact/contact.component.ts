@@ -72,7 +72,7 @@ interface ContactForm {
           <p class="text-red-600 text-sm">{{ error() }}</p>
         }
         <button type="submit" [disabled]="loading()"
-          class="w-full bg-accent-600 hover:bg-accent-700 text-white font-semibold py-3 rounded-full transition disabled:opacity-50">
+          class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-full transition disabled:opacity-50">
           {{ loading() ? 'Enviando...' : 'Enviar mensaje' }}
         </button>
       </form>

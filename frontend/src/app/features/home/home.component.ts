@@ -90,7 +90,7 @@ import { apiErrorMessage } from '../../core/services/api-error';
       } @else {
         <div class="bg-primary-50 border border-primary-100 rounded-xl p-5 text-center">
           <p class="text-slate-600 mb-3">No tienes viajes próximos</p>
-          <a routerLink="/search" class="bg-accent-600 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-accent-700 transition">
+          <a routerLink="/search" class="bg-primary-600 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-primary-700 transition">
             Buscar destinos
           </a>
         </div>
@@ -138,7 +138,7 @@ import { apiErrorMessage } from '../../core/services/api-error';
                 }
                 <button (click)="armarViaje(rec.destination.id)"
                   [disabled]="armando() === rec.destination.id"
-                  class="w-full bg-accent-600 text-white text-sm py-2 rounded-full hover:bg-accent-700 transition disabled:opacity-50">
+                  class="w-full bg-primary-600 text-white text-sm py-2 rounded-full hover:bg-primary-700 transition disabled:opacity-50">
                   {{ armando() === rec.destination.id ? 'Preparando...' : 'Armar mi viaje' }}
                 </button>
               </div>

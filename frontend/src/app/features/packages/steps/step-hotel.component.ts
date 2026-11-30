@@ -71,7 +71,7 @@ import { apiErrorMessage } from '../../../core/services/api-error';
       <!-- Acciones -->
       <div class="flex flex-wrap gap-3">
         <button (click)="continuar()"
-          class="flex-1 bg-accent-600 text-white py-2.5 rounded-full font-semibold hover:bg-accent-700 transition text-sm min-w-[12rem]">
+          class="flex-1 bg-primary-600 text-white py-2.5 rounded-full font-semibold hover:bg-primary-700 transition text-sm min-w-[12rem]">
           Continuar
         </button>
         <button (click)="sinAlojamiento()"
