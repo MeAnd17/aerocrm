@@ -10,8 +10,8 @@ async function bootstrap() {
 
   // Catálogo de servicios (TS-015): única fuente sobre cómo responde el sistema (AGENTS.md F7).
   const config = new DocumentBuilder()
-    .setTitle('AeroCRM API')
-    .setDescription('Servicios de AeroCRM. Para probar los protegidos: POST /api/auth/login con un usuario de demostración, copia access_token y pégalo en Authorize.')
+    .setTitle('Expertia Travel API')
+    .setDescription('Servicios de Expertia Travel. Para probar los protegidos: POST /api/auth/login con un usuario de demostración, copia access_token y pégalo en Authorize.')
     .setVersion('1.0')
     .addBearerAuth()
     .build();
@@ -21,6 +21,6 @@ async function bootstrap() {
 
   const port = process.env.PORT || 3000;
   await app.listen(port);
-  console.log(`AeroCRM API en http://localhost:${port}/api · Swagger en http://localhost:${port}/api/docs`);
+  console.log(`Expertia Travel API en http://localhost:${port}/api · Swagger en http://localhost:${port}/api/docs`);
 }
 bootstrap();

@@ -40,12 +40,8 @@ const ADMIN_LINKS: NavLink[] = [
   template: `
     <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <nav class="mx-auto flex h-16 lg:h-[72px] max-w-7xl items-center justify-between gap-4 px-4 lg:px-10" aria-label="Principal">
-        <a [routerLink]="user() ? '/home' : '/explore'" class="flex items-center gap-2.5 shrink-0" aria-label="AeroCRM, ir al inicio">
-          <app-brand-mark />
-          <span class="leading-none">
-            <span class="block text-[17px] font-extrabold tracking-tight text-primary-700">AeroCRM</span>
-            <span class="block mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-accent-700">Expertia Travel</span>
-          </span>
+        <a [routerLink]="user() ? '/home' : '/explore'" class="flex items-center gap-2.5 shrink-0" aria-label="Expertia Travel, ir al inicio">
+          <app-brand-mark size="lg" />
         </a>
 
         <!-- Escritorio -->

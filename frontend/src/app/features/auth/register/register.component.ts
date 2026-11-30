@@ -14,7 +14,7 @@ import { AuthService } from '../../../core/services/auth.service';
     <div class="min-h-screen bg-gradient-to-br from-primary-900 to-primary-700 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
         <div class="text-center mb-6">
-          <h1 class="text-3xl font-bold text-primary-900">✈️ AeroCRM</h1>
+          <h1 class="text-3xl font-bold text-primary-900">✈️ Expertia Travel</h1>
           <p class="text-slate-500 mt-2">Crea tu cuenta</p>
         </div>
 

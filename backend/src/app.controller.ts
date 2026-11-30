@@ -29,7 +29,7 @@ export class AppController {
     } catch {
       throw new ServiceUnavailableException({ status: 'error', database: 'sin respuesta' });
     }
-    return { status: 'ok', app: 'AeroCRM API', database: 'ok', timestamp: new Date().toISOString() };
+    return { status: 'ok', app: 'Expertia Travel API', database: 'ok', timestamp: new Date().toISOString() };
   }
 
   /** Datos públicos de la agencia (registro único id = 1). Usado en confirmaciones e impresión. */
